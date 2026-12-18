@@ -1,0 +1,14 @@
+{
+  "rigId": "lg-geolibre-local-01",
+  "preset": "3screen",
+  "masterScreen": "lg1",
+  "mode": "curved",
+  "fovDeg": 60,
+  "yawStepDeg": 36.5,
+  "bezelGapDeg": 0,
+  "screens": {
+    "lg3": { "index": -1, "yawOffsetDeg": -36.5, "xOffset": -1 },
+    "lg1": { "index": 0, "yawOffsetDeg": 0, "xOffset": 0 },
+    "lg2": { "index": 1, "yawOffsetDeg": 36.5, "xOffset": 1 }
+  }
+}

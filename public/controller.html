@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoLibre-LG Controller</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #0f172a, var(--bg));
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    header {
+      max-width: 1120px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--err);
+    }
+
+    .dot.ok {
+      background: var(--ok);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .field-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    input[type="text"],
+    select {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #020617;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    button:hover {
+      background: rgba(56, 189, 248, 0.28);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button.primary {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: #0369a1;
+    }
+
+    button.secondary {
+      background: #1f2937;
+      border-color: #374151;
+    }
+
+    button.secondary:hover {
+      background: #374151;
+    }
+
+    button.danger {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .pad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pose-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .status-box {
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .status-box.ok {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .status-box.err {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>GeoLibre-LG Controller</h1>
+      <div class="subtitle">CesiumJS Multi-Screen Sync &bull; Single-Driver Lease &bull; WS /control</div>
+    </div>
+    <div class="pill">
+      <span id="connDot" class="dot"></span>
+      <span id="connLabel">Disconnected</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Pairing & Driver Lease -->
+    <section class="card">
+      <h2>1. Pairing &amp; Driver Lease</h2>
+      <div class="field-row">
+        <input id="tokenInput" type="text" placeholder="Pairing token" value="lg-poc-2027" />
+        <button id="btnConnect" class="primary" type="button">Connect</button>
+      </div>
+      <div class="field-row">
+        <input id="holderInput" type="text" placeholder="Driver name" value="controller-web" />
+      </div>
+      <div class="field-row">
+        <button id="btnAcquireLease" class="primary" type="button">Acquire Lease</button>
+        <button id="btnPreemptLease" class="secondary" type="button">Preempt</button>
+        <button id="btnReleaseLease" class="danger" type="button">Release</button>
+      </div>
+      <div id="leaseStatus" class="status-box">No active lease. Acquire lease before driving.</div>
+      <div id="errorBanner" class="status-box err" style="display: none;"></div>
+    </section>
+
+    <!-- Fly-To City Presets -->
+    <section class="card">
+      <h2>2. Fly-To City Presets</h2>
+      <div class="preset-grid">
+        <button type="button" data-preset="lleida">Lleida (LG HQ)</button>
+        <button type="button" data-preset="madrid">Madrid</button>
+        <button type="button" data-preset="barcelona">Barcelona</button>
+        <button type="button" data-preset="london">London</button>
+        <button type="button" data-preset="tokyo">Tokyo</button>
+        <button type="button" data-preset="globe">Global Overview</button>
+      </div>
+      <div class="pose-readout" id="poseReadout" style="margin-top: 12px;">
+        lat: 41.6083 | lon: 0.6231 | height: 1800m<br />
+        heading: 0° | pitch: -35° | roll: 0°
+      </div>
+    </section>
+
+    <!-- Yaw / Pitch / Zoom Pad -->
+    <section class="card">
+      <h2>3. Yaw / Pitch / Zoom Pad</h2>
+      <div class="pad-grid">
+        <button id="btnYawLeft" type="button">Yaw -15°</button>
+        <button id="btnPitchUp" type="button">Pitch +10°</button>
+        <button id="btnYawRight" type="button">Yaw +15°</button>
+
+        <button id="btnPanWest" type="button">Pan West</button>
+        <button id="btnZoomIn" class="primary" type="button">Zoom In</button>
+        <button id="btnPanEast" type="button">Pan East</button>
+
+        <button id="btnPanNorth" type="button">Pan North</button>
+        <button id="btnPitchDown" type="button">Pitch -10°</button>
+        <button id="btnPanSouth" type="button">Pan South</button>
+      </div>
+      <div class="field-row">
+        <button id="btnZoomOut" class="secondary" type="button">Zoom Out</button>
+        <button id="btnResetOrient" class="secondary" type="button">Reset North / -35°</button>
+      </div>
+    </section>
+
+    <!-- KML & Layer Controls -->
+    <section class="card">
+      <h2>4. KML &amp; Layer Controls</h2>
+      <div class="field-row">
+        <button id="btnSampleKml" class="primary" type="button">Trigger Sample KML</button>
+        <button id="btnClearKml" class="danger" type="button">Clear KML</button>
+      </div>
+      <div class="field-row">
+        <input id="kmlUrlInput" type="text" value="/sample.kml" placeholder="/sample.kml" />
+        <select id="kmlScreenSelect" style="max-width: 90px;">
+          <option value="all">all</option>
+          <option value="lg1">lg1</option>
+          <option value="lg2">lg2</option>
+          <option value="lg3">lg3</option>
+          <option value="lg4">lg4</option>
+          <option value="lg5">lg5</option>
+        </select>
+        <button id="btnSendKml" type="button">Load</button>
+      </div>
+      <div class="toggle-list">
+        <label class="toggle-row">
+          <span>OpenStreetMap Base Layer</span>
+          <input id="chkOsm" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Lat/Lon Graticule Grid</span>
+          <input id="chkGrid" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>KML DataSources</span>
+          <input id="chkKml" type="checkbox" checked />
+        </label>
+      </div>
+    </section>
+
+    <!-- Maponly / Corner-UI Toggle -->
+    <section class="card">
+      <h2>5. Maponly &amp; Corner-UI Mode</h2>
+      <div class="btn-stack">
+        <button id="btnAllMaponly" class="primary" type="button">
+          All Screens: Panorama (?maponly=1)
+        </button>
+        <button id="btnAllGisUi" class="secondary" type="button">
+          All Screens: Full GIS UI (maponly=0)
+        </button>
+        <div class="field-row" style="margin-top: 4px; margin-bottom: 0;">
+          <select id="uiScreenSelect">
+            <option value="lg4">lg4 (Left Corner)</option>
+            <option value="lg3">lg3 (Right Corner)</option>
+            <option value="lg1">lg1 (Center)</option>
+            <option value="lg2">lg2</option>
+            <option value="lg5">lg5</option>
+            <option value="all">all</option>
+          </select>
+          <button id="btnTargetGisUi" type="button">Enable GIS UI</button>
+          <button id="btnTargetMaponly" class="secondary" type="button">Hide UI</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const tokenInput = document.getElementById("tokenInput");
+      const holderInput = document.getElementById("holderInput");
+      if (params.get("token")) {
+        tokenInput.value = params.get("token");
+      }
+
+      const connDot = document.getElementById("connDot");
+      const connLabel = document.getElementById("connLabel");
+      const leaseStatus = document.getElementById("leaseStatus");
+      const errorBanner = document.getElementById("errorBanner");
+      const poseReadout = document.getElementById("poseReadout");
+
+      const PRESETS = {
+        lleida: { lat: 41.6083, lon: 0.6231, height: 1800, heading: 0, pitch: -35, roll: 0 },
+        madrid: { lat: 40.4168, lon: -3.7038, height: 2800, heading: 0, pitch: -35, roll: 0 },
+        barcelona: { lat: 41.3851, lon: 2.1734, height: 3500, heading: 25, pitch: -35, roll: 0 },
+        london: { lat: 51.5074, lon: -0.1278, height: 3200, heading: -15, pitch: -35, roll: 0 },
+        tokyo: { lat: 35.6762, lon: 139.6503, height: 4200, heading: 10, pitch: -38, roll: 0 },
+        globe: { lat: 25.0, lon: 10.0, height: 9500000, heading: 0, pitch: -90, roll: 0 },
+      };
+
+      let currentPose = { ...PRESETS.lleida };
+      let ws = null;
+
+      function getWsBaseUrl() {
+        if (window.location.host) {
+          const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+          return `${proto}//${window.location.host}`;
+        }
+        return "ws://127.0.0.1:8080";
+      }
+
+      function showError(msg) {
+        if (!msg) {
+          errorBanner.style.display = "none";
+          errorBanner.textContent = "";
+          return;
+        }
+        errorBanner.style.display = "block";
+        errorBanner.textContent = msg;
+      }
+
+      function renderPoseReadout() {
+        poseReadout.innerHTML =
+          `lat: ${currentPose.lat.toFixed(4)} | lon: ${currentPose.lon.toFixed(4)} | height: ${Math.round(
+            currentPose.height
+          )}m<br />` +
+          `heading: ${Math.round(currentPose.heading)}° | pitch: ${Math.round(
+            currentPose.pitch
+          )}° | roll: ${Math.round(currentPose.roll)}°`;
+      }
+
+      function renderLeaseState(lease) {
+        if (!lease) {
+          leaseStatus.className = "status-box";
+          leaseStatus.textContent = "No active lease. Acquire lease before driving.";
+          return;
+        }
+        const secs = lease.expiresAt
+          ? Math.max(0, Math.round((lease.expiresAt - Date.now()) / 1000))
+          : Math.round((lease.ttlMs || 30000) / 1000);
+        leaseStatus.className = "status-box ok";
+        leaseStatus.textContent = `Active lease: ${lease.holder} (expires in ~${secs}s)`;
+      }
+
+      function sendCmd(payload) {
+        if (!ws || ws.readyState !== WebSocket.OPEN) {
+          showError("WebSocket is not connected.");
+          return;
+        }
+        showError("");
+        ws.send(JSON.stringify(payload));
+      }
+
+      function sendPose() {
+        renderPoseReadout();
+        sendCmd({ type: "camera.pose", ...currentPose });
+      }
+
+      function connectControl() {
+        if (ws) {
+          ws.close();
+          ws = null;
+        }
+        const token = tokenInput.value.trim();
+        const url = `${getWsBaseUrl()}/control?token=${encodeURIComponent(token)}`;
+        ws = new WebSocket(url);
+
+        ws.addEventListener("open", () => {
+          connDot.classList.add("ok");
+          connLabel.textContent = "Connected (/control)";
+          showError("");
+        });
+
+        ws.addEventListener("message", (event) => {
+          try {
+            const msg = JSON.parse(event.data);
+            if (msg.type === "lease.state") {
+              renderLeaseState(msg.lease);
+            } else if (msg.type === "error") {
+              showError(`${msg.code || "ERROR"}: ${msg.message || "Command rejected"}`);
+            }
+          } catch (e) {
+            console.warn("Invalid control message:", event.data);
+          }
+        });
+
+        ws.addEventListener("close", (ev) => {
+          connDot.classList.remove("ok");
+          connLabel.textContent = ev.code === 1008 ? "Rejected (Bad Token)" : "Disconnected";
+          renderLeaseState(null);
+        });
+
+        ws.addEventListener("error", () => {
+          showError("Connection failed. Check pairing token & server on 127.0.0.1:8080.");
+        });
+      }
+
+      // Lease buttons
+      document.getElementById("btnConnect").addEventListener("click", connectControl);
+      document.getElementById("btnAcquireLease").addEventListener("click", () => {
+        sendCmd({
+          type: "lease.acquire",
+          holder: holderInput.value.trim() || "controller-web",
+          force: false,
+        });
+      });
+      document.getElementById("btnPreemptLease").addEventListener("click", () => {
+        sendCmd({
+          type: "lease.acquire",
+          holder: holderInput.value.trim() || "controller-web",
+          force: true,
+        });
+      });
+      document.getElementById("btnReleaseLease").addEventListener("click", () => {
+        sendCmd({ type: "lease.release" });
+      });
+
+      // Presets
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-preset");
+          if (PRESETS[key]) {
+            currentPose = { ...PRESETS[key] };
+            sendPose();
+          }
+        });
+      });
+
+      // Yaw / Pitch / Zoom / Pan pad
+      function panBy(dNorth, dEast) {
+        const degStep = Math.max(0.002, (currentPose.height / 111000) * 0.35);
+        currentPose.lat = Math.max(-85, Math.min(85, currentPose.lat + dNorth * degStep));
+        currentPose.lon = ((currentPose.lon + dEast * degStep + 540) % 360) - 180;
+        sendPose();
+      }
+
+      document.getElementById("btnYawLeft").addEventListener("click", () => {
+        currentPose.heading = (currentPose.heading - 15 + 360) % 360;
+        sendPose();
+      });
+      document.getElementById("btnYawRight").addEventListener("click", () => {
+        currentPose.heading = (currentPose.heading + 15) % 360;
+        sendPose();
+      });
+      document.getElementById("btnPitchUp").addEventListener("click", () => {
+        currentPose.pitch = Math.min(-5, currentPose.pitch + 10);
+        sendPose();
+      });
+      document.getElementById("btnPitchDown").addEventListener("click", () => {
+        currentPose.pitch = Math.max(-89, currentPose.pitch - 10);
+        sendPose();
+      });
+      document.getElementById("btnZoomIn").addEventListener("click", () => {
+        currentPose.height = Math.max(120, Math.round(currentPose.height * 0.65));
+        sendPose();
+      });
+      document.getElementById("btnZoomOut").addEventListener("click", () => {
+        currentPose.height = Math.min(18000000, Math.round(currentPose.height * 1.5));
+        sendPose();
+      });
+      document.getElementById("btnPanNorth").addEventListener("click", () => panBy(1, 0));
+      document.getElementById("btnPanSouth").addEventListener("click", () => panBy(-1, 0));
+      document.getElementById("btnPanEast").addEventListener("click", () => panBy(0, 1));
+      document.getElementById("btnPanWest").addEventListener("click", () => panBy(0, -1));
+      document.getElementById("btnResetOrient").addEventListener("click", () => {
+        currentPose.heading = 0;
+        currentPose.pitch = -35;
+        currentPose.roll = 0;
+        sendPose();
+      });
+
+      // KML & Layer toggles
+      document.getElementById("btnSampleKml").addEventListener("click", () => {
+        sendCmd({ type: "kml.load", url: "/sample.kml", screenId: "all" });
+      });
+      document.getElementById("btnSendKml").addEventListener("click", () => {
+        const url = document.getElementById("kmlUrlInput").value.trim();
+        const screenId = document.getElementById("kmlScreenSelect").value;
+        if (url) {
+          sendCmd({ type: "kml.load", url, screenId });
+        }
+      });
+      document.getElementById("btnClearKml").addEventListener("click", () => {
+        const screenId = document.getElementById("kmlScreenSelect").value;
+        sendCmd({ type: "kml.clear", screenId });
+      });
+
+      document.getElementById("chkOsm").addEventListener("change", (e) => {
+        sendCmd({ type: "layer.toggle", layerId: "osm", visible: e.target.checked });
+      });
+      document.getElementById("chkGrid").addEventListener("change", (e) => {
+        sendCmd({ type: "layer.toggle", layerId: "grid", visible: e.target.checked });
+      });
+      document.getElementById("chkKml").addEventListener("change", (e) => {
+        sendCmd({ type: "layer.toggle", layerId: "kml", visible: e.target.checked });
+      });
+
+      // Maponly / Corner-UI toggle
+      document.getElementById("btnAllMaponly").addEventListener("click", () => {
+        sendCmd({ type: "ui.maponly", maponly: true, screenId: "all" });
+      });
+      document.getElementById("btnAllGisUi").addEventListener("click", () => {
+        sendCmd({ type: "ui.maponly", maponly: false, screenId: "all" });
+      });
+      document.getElementById("btnTargetGisUi").addEventListener("click", () => {
+        const screenId = document.getElementById("uiScreenSelect").value;
+        sendCmd({ type: "ui.maponly", maponly: false, screenId });
+      });
+      document.getElementById("btnTargetMaponly").addEventListener("click", () => {
+        const screenId = document.getElementById("uiScreenSelect").value;
+        sendCmd({ type: "ui.maponly", maponly: true, screenId });
+      });
+
+      renderPoseReadout();
+      connectControl();
+    })();
+  </script>
+</body>
+</html>

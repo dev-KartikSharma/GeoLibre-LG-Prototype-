@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>GeoLibre-LG Multi-Region Demo (Lleida &amp; Madrid)</name>
+    <description>Multi-region 3D landmarks, extruded building volumes, and styled corridor paths for Liquid Galaxy CesiumJS.</description>
+
+    <Style id="lleidaPointStyle">
+      <IconStyle>
+        <color>ff38bdf8</color>
+        <scale>1.1</scale>
+      </IconStyle>
+      <LabelStyle>
+        <color>ffffffff</color>
+        <scale>1.1</scale>
+      </LabelStyle>
+    </Style>
+
+    <Style id="madridPointStyle">
+      <IconStyle>
+        <color>ff34d399</color>
+        <scale>1.1</scale>
+      </IconStyle>
+      <LabelStyle>
+        <color>ffffffff</color>
+        <scale>1.1</scale>
+      </LabelStyle>
+    </Style>
+
+    <Style id="lleidaExtrudeStyle">
+      <LineStyle>
+        <color>ff38bdf8</color>
+        <width>2.5</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>990ea5e9</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+
+    <Style id="madridExtrudeStyle">
+      <LineStyle>
+        <color>ff34d399</color>
+        <width>2.5</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>9910b981</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+
+    <Style id="corridorLineStyle">
+      <LineStyle>
+        <color>ff24bffb</color>
+        <width>4</width>
+      </LineStyle>
+    </Style>
+
+    <Style id="scenicPathStyle">
+      <LineStyle>
+        <color>ff314bc8</color>
+        <width>5</width>
+      </LineStyle>
+    </Style>
+
+    <Folder>
+      <name>Lleida - Liquid Galaxy Lab</name>
+
+      <Placemark>
+        <name>Lleida Liquid Galaxy Lab</name>
+        <description>Parc Cientific i Tecnologic Agroalimentari de Lleida (41.6083, 0.6231).</description>
+        <styleUrl>#lleidaPointStyle</styleUrl>
+        <Point>
+          <extrude>1</extrude>
+          <altitudeMode>relativeToGround</altitudeMode>
+          <coordinates>0.6231,41.6083,180</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>La Seu Vella 3D Volume</name>
+        <description>Historic hilltop cathedral landmark in Lleida.</description>
+        <styleUrl>#lleidaExtrudeStyle</styleUrl>
+        <Polygon>
+          <extrude>1</extrude>
+          <altitudeMode>relativeToGround</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                0.6258,41.6172,140
+                0.6278,41.6172,140
+                0.6278,41.6188,140
+                0.6258,41.6188,140
+                0.6258,41.6172,140
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+
+      <Placemark>
+        <name>Parc Cientific Campus Footprint</name>
+        <description>Extruded 3D research campus block housing the Liquid Galaxy Lab.</description>
+        <styleUrl>#lleidaExtrudeStyle</styleUrl>
+        <Polygon>
+          <extrude>1</extrude>
+          <altitudeMode>relativeToGround</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                0.6215,41.6074,110
+                0.6245,41.6074,110
+                0.6245,41.6092,110
+                0.6215,41.6092,110
+                0.6215,41.6074,110
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+
+      <Placemark>
+        <name>Segre Riverfront Scenic Path</name>
+        <description>Scenic route connecting Lleida Lab to La Seu Vella.</description>
+        <styleUrl>#scenicPathStyle</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <altitudeMode>clampToGround</altitudeMode>
+          <coordinates>
+            0.6231,41.6083,0
+            0.6240,41.6115,0
+            0.6252,41.6148,0
+            0.6269,41.6181,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Madrid - 3D Landmarks</name>
+
+      <Placemark>
+        <name>Madrid Puerta del Sol</name>
+        <description>Central Madrid reference placemark (40.4168, -3.7038).</description>
+        <styleUrl>#madridPointStyle</styleUrl>
+        <Point>
+          <extrude>1</extrude>
+          <altitudeMode>relativeToGround</altitudeMode>
+          <coordinates>-3.7038,40.4168,220</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Madrid Cuatro Torres Business Area</name>
+        <description>Extruded 3D skyscraper district in northern Madrid.</description>
+        <styleUrl>#madridExtrudeStyle</styleUrl>
+        <Polygon>
+          <extrude>1</extrude>
+          <altitudeMode>relativeToGround</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                -3.6895,40.4765,260
+                -3.6870,40.4765,260
+                -3.6870,40.4785,260
+                -3.6895,40.4785,260
+                -3.6895,40.4765,260
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+
+      <Placemark>
+        <name>Lleida - Madrid Iberian Corridor</name>
+        <description>High-altitude regional trajectory linking Lleida Liquid Galaxy Lab and Madrid.</description>
+        <styleUrl>#corridorLineStyle</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <altitudeMode>relativeToGround</altitudeMode>
+          <coordinates>
+            0.6231,41.6083,4500
+            -0.8891,41.6488,8000
+            -2.4500,41.1000,8000
+            -3.7038,40.4168,4500
+          </coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

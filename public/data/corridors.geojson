@@ -1,0 +1,124 @@
+{
+  "type": "FeatureCollection",
+  "name": "Catalonia & Lleida Observation Corridors",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lleida Innovation Zone",
+        "category": "urban-zone",
+        "stroke": "#38bdf8",
+        "stroke-width": 2,
+        "fill": "#0ea5e9",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [0.6050, 41.6000],
+            [0.6420, 41.6000],
+            [0.6420, 41.6280],
+            [0.6050, 41.6280],
+            [0.6050, 41.6000]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Segria Agricultural Telemetry Sector",
+        "category": "observation-sector",
+        "stroke": "#34d399",
+        "stroke-width": 2,
+        "fill": "#10b981",
+        "fill-opacity": 0.25
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [0.5400, 41.5500],
+            [0.7200, 41.5500],
+            [0.7200, 41.6900],
+            [0.5400, 41.6900],
+            [0.5400, 41.5500]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lleida - Barcelona High-Speed Corridor",
+        "category": "corridor",
+        "stroke": "#fbbf24",
+        "stroke-width": 4
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [0.6231, 41.6083],
+          [1.1400, 41.6450],
+          [1.6150, 41.5800],
+          [2.1734, 41.3851]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lleida - Pyrenees Flight Corridor",
+        "category": "flight-corridor",
+        "stroke": "#f472b6",
+        "stroke-width": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [0.6231, 41.6083],
+          [0.7600, 41.8900],
+          [0.9000, 42.1650],
+          [0.8050, 42.7000]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Liquid Galaxy Lab (Lleida)",
+        "category": "hub",
+        "marker-color": "#38bdf8"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [0.6231, 41.6083]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Barcelona Coastal Ground Station",
+        "category": "hub",
+        "marker-color": "#34d399"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.1734, 41.3851]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pyrenees High-Altitude Sensor",
+        "category": "sensor",
+        "marker-color": "#f472b6"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [0.8050, 42.7000]
+      }
+    }
+  ]
+}

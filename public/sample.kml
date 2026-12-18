@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>GeoLibre-LG Demo: Lleida &amp; Madrid 3D</name>
+    <description>Sample 3D Placemarks and Extruded Polygons for Liquid Galaxy CesiumJS PoC</description>
+
+    <Style id="lgPlacemarkStyle">
+      <IconStyle>
+        <color>ff00d4ff</color>
+        <scale>1.3</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <color>ffffffff</color>
+        <scale>1.1</scale>
+      </LabelStyle>
+    </Style>
+
+    <Style id="lleidaExtrudeStyle">
+      <LineStyle>
+        <color>ff00e5ff</color>
+        <width>2.5</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>9900aaff</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+
+    <Style id="madridExtrudeStyle">
+      <LineStyle>
+        <color>ff40ff80</color>
+        <width>2.5</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>9920cc60</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+
+    <Folder>
+      <name>Lleida - Liquid Galaxy HQ</name>
+      <Placemark>
+        <name>Lleida Liquid Galaxy Lab</name>
+        <description>Parc Cientific i Tecnologic Agroalimentari de Lleida (41.6083, 0.6231)</description>
+        <styleUrl>#lgPlacemarkStyle</styleUrl>
+        <Point>
+          <extrude>1</extrude>
+          <altitudeMode>relativeToGround</altitudeMode>
+          <coordinates>0.6231,41.6083,180</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>La Seu Vella 3D Volume</name>
+        <description>Extruded 3D polygon landmark in Lleida</description>
+        <styleUrl>#lleidaExtrudeStyle</styleUrl>
+        <Polygon>
+          <extrude>1</extrude>
+          <altitudeMode>relativeToGround</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                0.6258,41.6172,140
+                0.6278,41.6172,140
+                0.6278,41.6188,140
+                0.6258,41.6188,140
+                0.6258,41.6172,140
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Madrid - 3D Landmarks</name>
+      <Placemark>
+        <name>Madrid Puerta del Sol</name>
+        <description>Central Madrid reference placemark (40.4168, -3.7038)</description>
+        <styleUrl>#lgPlacemarkStyle</styleUrl>
+        <Point>
+          <extrude>1</extrude>
+          <altitudeMode>relativeToGround</altitudeMode>
+          <coordinates>-3.7038,40.4168,220</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Madrid Cuatro Torres Zone</name>
+        <description>Extruded 3D prism in northern Madrid</description>
+        <styleUrl>#madridExtrudeStyle</styleUrl>
+        <Polygon>
+          <extrude>1</extrude>
+          <altitudeMode>relativeToGround</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                -3.6895,40.4765,260
+                -3.6870,40.4765,260
+                -3.6870,40.4785,260
+                -3.6895,40.4785,260
+                -3.6895,40.4765,260
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

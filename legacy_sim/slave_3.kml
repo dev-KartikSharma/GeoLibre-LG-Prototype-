@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>LG3 Left Screen Corner Badge Overlay</name>
+    <ScreenOverlay>
+      <name>GeoLibre-LG Corner Badge (lg3)</name>
+      <Icon>
+        <href>/data/badge_lg3.svg</href>
+      </Icon>
+      <overlayXY x="0" y="1" xunits="fraction" yunits="fraction"/>
+      <screenXY x="0.02" y="0.96" xunits="fraction" yunits="fraction"/>
+      <size x="320" y="96" xunits="pixels" yunits="pixels"/>
+    </ScreenOverlay>
+    <Placemark>
+      <name>Lleida Seu Vella (lg3)</name>
+      <Point>
+        <coordinates>0.6269,41.6181,120</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

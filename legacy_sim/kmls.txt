@@ -1,0 +1,2 @@
+# Legacy kmls.txt simulation — one KML URL per line (blank clears)
+/data/geolibre_demo.kml

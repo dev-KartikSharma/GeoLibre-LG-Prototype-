@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>LG2 Right Screen Legend Overlay</name>
+    <ScreenOverlay>
+      <name>GeoLibre-LG Legend (lg2)</name>
+      <Icon>
+        <href>/data/badge_lg2.svg</href>
+      </Icon>
+      <overlayXY x="1" y="0" xunits="fraction" yunits="fraction"/>
+      <screenXY x="0.98" y="0.04" xunits="fraction" yunits="fraction"/>
+      <size x="300" y="96" xunits="pixels" yunits="pixels"/>
+    </ScreenOverlay>
+    <Placemark>
+      <name>Lleida East Telemetry Marker (lg2)</name>
+      <Point>
+        <coordinates>0.6380,41.6140,120</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

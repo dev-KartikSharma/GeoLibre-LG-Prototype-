@@ -1,0 +1,14 @@
+{
+  "name": "geolibre-lg-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-dependency Node.js HTTP + WebSocket sync hub & legacy bridge PoC for GeoLibre-LG (CesiumJS)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_poc.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

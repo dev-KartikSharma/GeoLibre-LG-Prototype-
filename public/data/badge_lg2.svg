@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="96" viewBox="0 0 300 96">
+  <rect x="0.5" y="0.5" width="299" height="95" rx="4" fill="#f7f5f0" fill-opacity="0.95" stroke="#d5d0c5" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="299" height="22" rx="4" fill="#efeae0" fill-opacity="0.65"/>
+  <line x1="1" y1="22.5" x2="299" y2="22.5" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="12" y="15" fill="#6b655d" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8">MAP LEGEND</text>
+  <text x="288" y="15" text-anchor="end" fill="#6b655d" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">LG2 · +36.5°</text>
+
+  <rect x="12" y="32" width="10" height="10" rx="1.5" fill="#b94a2c"/>
+  <text x="29" y="40.5" fill="#1c1917" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="500">Lleida 3D Landmarks (KML)</text>
+
+  <rect x="12" y="52" width="10" height="10" rx="1.5" fill="#2d6a4f"/>
+  <text x="29" y="60.5" fill="#1c1917" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="500">Catalonia Corridors (GeoJSON)</text>
+
+  <rect x="12" y="72" width="10" height="10" rx="1.5" fill="#b07d2b"/>
+  <text x="29" y="80.5" fill="#1c1917" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="500">Orbital Pass Track (CZML)</text>
+</svg>

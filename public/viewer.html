@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoLibre-LG Viewer (CesiumJS)</title>
+  <link
+    rel="stylesheet"
+    href="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Widgets/widgets.css"
+  />
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Cesium.js"></script>
+  <style>
+    :root {
+      --bg-panel: rgba(247, 245, 240, 0.94);
+      --bg-surface: #f7f5f0;
+      --bg-subtle: #efeae0;
+      --border-panel: #d5d0c5;
+      --border-divider: #e4dfd5;
+      --text-main: #1c1917;
+      --text-muted: #6b655d;
+      --accent: #b94a2c;
+      --accent-hover: #9a3c22;
+      --success: #2d6a4f;
+      --danger: #b94a2c;
+      --shadow-soft: 0 1px 4px rgba(28, 25, 23, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body,
+    #cesiumContainer {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #e9e4d9;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+    }
+
+    body.maponly-active {
+      cursor: none;
+    }
+
+    body.maponly-active #gisSidebar,
+    body.maponly-active #hudBadge,
+    body.maponly-active .cesium-viewer-bottom {
+      display: none !important;
+    }
+
+    body.hud-active #screenBadge {
+      display: none !important;
+    }
+
+    #screenOverlayLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+
+    .kml-screen-overlay {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #telemetryHud {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      width: 206px;
+      display: none;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 4px;
+      color: var(--text-main);
+      z-index: 140;
+      pointer-events: none;
+      box-shadow: var(--shadow-soft);
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+    }
+
+    .hud-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--border-divider);
+      background: rgba(239, 234, 224, 0.55);
+    }
+
+    .hud-screen {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+    }
+
+    .hud-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    .hud-mode {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hud-cell {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 5px 9px;
+      border-bottom: 1px solid var(--border-divider);
+    }
+
+    .hud-cell:nth-child(odd) {
+      border-right: 1px solid var(--border-divider);
+    }
+
+    .hud-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hud-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .hud-footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 9px;
+    }
+
+    .hud-ntp {
+      font-size: 10.5px;
+      letter-spacing: 0.01em;
+    }
+
+    #gisSidebar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 300px;
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 4px;
+      padding: 12px 14px;
+      z-index: 100;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-divider);
+    }
+
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text-main);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-panel);
+      color: var(--text-muted);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+
+    .dot.connected {
+      background: var(--success);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-grid span strong {
+      color: var(--text-main);
+    }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin: 10px 0 6px;
+    }
+
+    .layer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-radius: 3px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-divider);
+      margin-bottom: 5px;
+      font-size: 12.5px;
+    }
+
+    .layer-item label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 3px;
+      border: 1px solid var(--border-panel);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 12px;
+    }
+
+    .kml-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    button {
+      flex: 1;
+      padding: 6px 9px;
+      border-radius: 3px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #f7f5f0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    button.secondary {
+      border-color: var(--border-panel);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    button.secondary:hover {
+      background: #e4dfd5;
+    }
+
+    #kmlList {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      max-height: 110px;
+      overflow-y: auto;
+      word-break: break-all;
+    }
+
+    .kml-list-item {
+      padding: 2px 0;
+    }
+
+    #hudBadge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 4px;
+      padding: 5px 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      z-index: 90;
+      box-shadow: var(--shadow-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #screenBadge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+      z-index: 120;
+      pointer-events: none;
+      box-shadow: var(--shadow-soft);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+  <div id="screenOverlayLayer" aria-hidden="true"></div>
+  <div id="telemetryHud" aria-live="off"></div>
+
+  <aside id="gisSidebar" aria-label="GeoLibre Layer and KML Controls">
+    <div class="sidebar-header">
+      <div class="sidebar-title">GeoLibre-LG (CesiumJS)</div>
+      <div class="status-pill">
+        <span id="wsDot" class="dot"></span>
+        <span id="wsText">Disconnected</span>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <span>Screen: <strong id="metaScreen">lg1</strong></span>
+      <span>Yaw: <strong id="metaYaw">0°</strong></span>
+      <span>Wall: <strong id="metaWall">curved</strong></span>
+      <span>RTT: <strong id="metaRtt">-- ms</strong></span>
+    </div>
+
+    <div class="section-title">Base Imagery (Keyless)</div>
+    <div class="kml-controls">
+      <select id="imagerySelect" aria-label="Base Imagery Provider">
+        <option value="osm">OpenStreetMap (Standard)</option>
+        <option value="satellite">Satellite (Esri World Imagery)</option>
+        <option value="grid">Grid Only (Offline Safe)</option>
+      </select>
+    </div>
+
+    <div class="section-title">Layer Tree</div>
+    <div class="layer-item">
+      <label>
+        <input type="checkbox" id="layerGrid" />
+        Lat/Lon Graticule Overlay
+      </label>
+    </div>
+    <div class="layer-item">
+      <label>
+        <input type="checkbox" id="layerKml" checked />
+        KML DataSources
+      </label>
+    </div>
+    <div class="layer-item">
+      <label>
+        <input type="checkbox" id="layerGeojson" checked />
+        GeoJSON / CZML Layers
+      </label>
+    </div>
+
+    <div class="section-title">Data Loader (KML / GeoJSON / CZML)</div>
+    <div class="kml-controls">
+      <input
+        type="text"
+        id="kmlUrlInput"
+        value="/sample.kml"
+        placeholder="/sample.kml or /data/corridors.geojson"
+      />
+      <div class="btn-row">
+        <button id="btnLoadKml" type="button">Load Data</button>
+        <button id="btnClearKml" type="button" class="secondary">Clear All</button>
+      </div>
+    </div>
+    <div id="kmlList">No data layers loaded.</div>
+
+    <div class="section-title">View & Telemetry</div>
+    <div class="btn-row">
+      <button id="btnToggleHud" type="button" class="secondary">Toggle HUD</button>
+      <button id="btnToggleMaponly" type="button" class="secondary">Hide UI</button>
+    </div>
+  </aside>
+
+  <div id="hudBadge">Pose: --</div>
+  <div id="screenBadge">lg1 (+0°)</div>
+
+  <script src="/js/camera-math.js"></script>
+  <script src="/js/overlay-renderer.js"></script>
+  <script src="/js/lg-sync.js"></script>
+  <script>
+    (async function () {
+      "use strict";
+
+      const { CameraMath, OverlayRenderer: OverlayMod, LgSync } = window.GeoLibreLG;
+
+      // 1. Resolve rig configuration from /rig.json + URL overrides
+      const config = await LgSync.resolveRigConfig(window.location.search);
+
+      // DOM refs
+      const wsDot = document.getElementById("wsDot");
+      const wsText = document.getElementById("wsText");
+      const metaScreen = document.getElementById("metaScreen");
+      const metaYaw = document.getElementById("metaYaw");
+      const metaWall = document.getElementById("metaWall");
+      const metaRtt = document.getElementById("metaRtt");
+      const hudBadge = document.getElementById("hudBadge");
+      const screenBadge = document.getElementById("screenBadge");
+      const imagerySelect = document.getElementById("imagerySelect");
+      const layerGrid = document.getElementById("layerGrid");
+      const layerKml = document.getElementById("layerKml");
+      const layerGeojson = document.getElementById("layerGeojson");
+      const kmlUrlInput = document.getElementById("kmlUrlInput");
+      const kmlListEl = document.getElementById("kmlList");
+
+      const yawLabel = `${config.yawOffsetDeg >= 0 ? "+" : ""}${config.yawOffsetDeg}°`;
+      const roleTag = config.isMaster ? " [MASTER]" : "";
+      document.title = `GeoLibre-LG | ${config.screenId} (${yawLabel})${roleTag}`;
+      screenBadge.textContent = `${config.screenId} (${yawLabel})`;
+      if (config.hideBadge) {
+        screenBadge.style.display = "none";
+      }
+
+      metaScreen.textContent = config.screenId + (config.isMaster ? " ★" : "");
+      metaYaw.textContent = yawLabel;
+      metaWall.textContent = config.mode;
+
+      function applyMaponlyUi(flag) {
+        document.body.classList.toggle("maponly-active", Boolean(flag));
+      }
+      applyMaponlyUi(config.hasExplicitMaponlyParam ? config.explicitMaponlyValue : false);
+
+      // 2. Initialize keyless CesiumJS Viewer (no Ion token, Ellipsoid terrain)
+      Cesium.Ion.defaultAccessToken = undefined;
+      const viewer = new Cesium.Viewer("cesiumContainer", {
+        baseLayer: false,
+        terrainProvider: new Cesium.EllipsoidTerrainProvider(),
+        baseLayerPicker: false,
+        geocoder: false,
+        homeButton: false,
+        sceneModePicker: false,
+        navigationHelpButton: false,
+        animation: false,
+        timeline: false,
+        fullscreenButton: false,
+        infoBox: true,
+        selectionIndicator: true,
+      });
+
+      viewer.scene.globe.enableLighting = false;
+      viewer.scene.globe.depthTestAgainstTerrain = false;
+
+      // 3. Configure frustum math (curved symmetric PerspectiveFrustum or flat xOffset)
+      CameraMath.patchPerspectiveFrustum(viewer);
+      CameraMath.syncFrustum(viewer, config);
+      window.addEventListener("resize", () => CameraMath.syncFrustum(viewer, config));
+
+      // 4. Initialize imagery, <ScreenOverlay> renderer, InfoBox sandbox & Telemetry HUD
+      const overlayRenderer = new OverlayMod.OverlayRenderer(viewer, {
+        hudVisible: config.hudEnabled,
+        onImageryFallback: (fallbackKey) => {
+          imagerySelect.value = fallbackKey;
+        },
+      });
+      imagerySelect.value = overlayRenderer.baseImageryKey;
+
+      // 5. Initialize lg-sync engine
+      const syncClient = new LgSync.LgSyncClient(viewer, config, overlayRenderer, {
+        onConnectionChanged(connected) {
+          wsDot.classList.toggle("connected", connected);
+          wsText.textContent = connected ? "Connected" : "Reconnecting...";
+        },
+        onRttUpdated(rttMs) {
+          metaRtt.textContent = `${rttMs} ms`;
+        },
+        onPoseUpdated(pose) {
+          if (!pose) return;
+          const alt = Math.round(pose.altitudeMeters ?? pose.height ?? 0);
+          const h = Math.round(pose.headingDeg ?? pose.heading ?? 0);
+          const p = Math.round(pose.pitchDeg ?? pose.pitch ?? -35);
+          hudBadge.textContent = `Pose: ${pose.lat.toFixed(4)}, ${pose.lon.toFixed(4)} | ${alt}m | H:${h}° P:${p}°`;
+        },
+        onLayersUpdated(layers) {
+          if (layers.imagery) imagerySelect.value = layers.imagery;
+          layerGrid.checked = Boolean(layers.grid);
+          layerKml.checked = Boolean(layers.kml);
+          layerGeojson.checked = Boolean(layers.geojson);
+        },
+        onKmlListChanged(urls) {
+          OverlayMod.renderSafeUrlList(kmlListEl, urls, "No data layers loaded.");
+        },
+        onMaponlyChanged(flag) {
+          applyMaponlyUi(flag);
+        },
+      });
+
+      // Bind synchronized Telemetry / Frame Counter HUD
+      overlayRenderer.bindTelemetryHud(() => ({
+        screenId: config.screenId,
+        mode: config.mode,
+        yawOffsetDeg: config.yawOffsetDeg,
+        poseSeq: syncClient.poseSeq,
+        rttMs: syncClient.rttMs,
+        clockOffsetMs: syncClient.clockOffsetMs,
+      }));
+
+      // Default initial view over Lleida/Catalonia before WS state.init arrives
+      syncClient.applyRemotePose({
+        poseType: "camera",
+        lat: 41.6176,
+        lon: 0.62,
+        altitudeMeters: 50000,
+        headingDeg: 0,
+        pitchDeg: -35,
+        rollDeg: 0,
+        duration: 0,
+      });
+
+      // Local GIS UI bindings (active when maponly=0)
+      imagerySelect.addEventListener("change", () => {
+        syncClient.applyLayerToggle("imagery", imagerySelect.value);
+      });
+      layerGrid.addEventListener("change", () => {
+        syncClient.applyLayerToggle("grid", layerGrid.checked);
+      });
+      layerKml.addEventListener("change", () => {
+        syncClient.applyLayerToggle("kml", layerKml.checked);
+      });
+      layerGeojson.addEventListener("change", () => {
+        syncClient.applyLayerToggle("geojson", layerGeojson.checked);
+        syncClient.applyLayerToggle("czml", layerGeojson.checked);
+      });
+      document.getElementById("btnLoadKml").addEventListener("click", () => {
+        const url = kmlUrlInput.value.trim();
+        if (!url) return;
+        const lower = url.toLowerCase().split("?")[0];
+        if (lower.endsWith(".geojson") || lower.endsWith(".json") || lower.endsWith(".czml")) {
+          syncClient.loadDataLayer({ id: url, url });
+        } else {
+          syncClient.loadKmlUrl(url, false);
+        }
+      });
+      document.getElementById("btnClearKml").addEventListener("click", () => {
+        syncClient.clearKmls("all");
+      });
+      document.getElementById("btnToggleHud").addEventListener("click", () => {
+        overlayRenderer.setHudVisible(!overlayRenderer.hudVisible);
+      });
+      document.getElementById("btnToggleMaponly").addEventListener("click", () => {
+        syncClient.setMaponly(true);
+      });
+
+      // 6. Connect to WS /sync hub
+      syncClient.connect();
+    })();
+  </script>
+</body>
+</html>
